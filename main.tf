@@ -8,15 +8,15 @@
 resource "azurerm_container_app" "this" {
   name                         = var.release_name
   resource_group_name          = var.settings.resource_group
-  container_app_environment_id = var.settings.container_app_environment_id
+  container_app_environment_id = local.container_app_environment_id
   revision_mode                = "Single"
   tags                         = var.settings.tags
 
   dynamic "identity" {
-    for_each = var.settings.identity_id == null ? [] : [var.settings.identity_id]
+    for_each = var.settings.identity_name == null && var.settings.identity_id == null ? [] : [1]
     content {
       type         = "UserAssigned"
-      identity_ids = [identity.value]
+      identity_ids = [local.identity_id]
     }
   }
 
@@ -24,7 +24,7 @@ resource "azurerm_container_app" "this" {
     for_each = var.settings.registry_server == null ? [] : [var.settings.registry_server]
     content {
       server   = registry.value
-      identity = var.settings.identity_id
+      identity = local.identity_id
     }
   }
 
@@ -70,7 +70,7 @@ resource "azurerm_container_app" "this" {
     }
     precondition {
       condition = var.settings.registry_server == null ? true : (
-        var.settings.identity_id != null &&
+        (var.settings.identity_name != null || var.settings.identity_id != null) &&
         startswith(coalesce(var.artifact.image, "-"), "${var.settings.registry_server}/")
       )
       error_message = "A configured private registry requires a user-assigned identity and must match the image host."

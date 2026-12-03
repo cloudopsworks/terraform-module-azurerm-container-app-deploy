@@ -4,8 +4,12 @@
 #
 # settings: # (Required)
   # resource_group: "deploy-rg"
-  # container_app_environment_id: "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/deploy-rg/providers/Microsoft.App/managedEnvironments/env"
-  # identity_id: null # (Optional) Required to pull from private ACR.
+  # container_app_environment_name: "env"
+  # container_app_environment_resource_group: null # Defaults to resource_group.
+  # container_app_environment_id: null # Alternative to container_app_environment_name.
+  # identity_name: null # Required to pull from private ACR.
+  # identity_resource_group: null # Defaults to resource_group.
+  # identity_id: null # Alternative to identity_name.
   # registry_server: null # (Optional) Private ACR hostname.
   # cpu: 0.25 # (Optional)
   # memory: "0.5Gi" # (Optional)

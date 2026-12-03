@@ -10,6 +10,8 @@ The caller must stage absolute application artifact paths, configure the backend
 
 ## Prerequisites and ownership
 
+Use `container_app_environment_name` for the existing environment and `identity_name` if attaching a user-assigned identity. Both lookups default to the app resource group; set `container_app_environment_resource_group` or `identity_resource_group` for resources in a different group in the same subscription. Use the corresponding `_id` instead of a name to skip a lookup. Name lookups require read access to resource metadata in the selected resource group(s).
+
 Container Apps uses one revision with an image referenced by SHA-256. Configure a matching `registry_server` and an attached user-assigned identity with pull permission to use a private ACR. Without `target_port` there is no ingress; specify it and enable `external_ingress` to make the app externally reachable.
 
 ## Standalone Terragrunt

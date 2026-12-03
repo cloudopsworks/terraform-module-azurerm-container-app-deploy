@@ -53,6 +53,8 @@ Instead pin to the release tag (e.g. `?ref=vX.Y.Z`) of one of our [latest releas
 
 Copy `inputs-AZURE-CONTAINERAPP-ENV.yaml` into the environment's application configuration. The existing provider-specific Blueprint job selects this module and supplies `release_name`, `settings`, and the prepared `artifact`.
 
+Use `container_app_environment_name` for the existing environment and `identity_name` if attaching a user-assigned identity. Both lookups default to the app resource group; set `container_app_environment_resource_group` or `identity_resource_group` for resources in a different group in the same subscription. Use the corresponding `_id` instead of a name to skip a lookup.
+
 See [deployment details](docs/deployment.md) for prerequisites and ownership, and [example module inputs](.boilerplate/inputs.yaml) for a standalone Terragrunt unit.
 
 ## Quick Start
